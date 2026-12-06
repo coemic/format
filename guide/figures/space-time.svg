@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">空間データと時間データと、参照の向き</title>
+  <desc id="desc">上の段は時間データで、時間軸の上にビューが隙間なく並び、キューが間を空けて並ぶ。下の段は空間データで、面 p1 と p2 があり、p2 の中に区画 pn1、各面に文字領域 b1 がある。ビューの at は面を、ビューの focus は区画を、キューの targets は文字領域を指す。空間データから時間データへの矢印はない。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; font-size: 13px; fill: #1f2328; }
+    .band { font-size: 14px; font-weight: 600; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .note { font-size: 11px; fill: #57606a; }
+    .view-label { fill: #1d4ed8; }
+    .cue-label { fill: #b45309; }
+  </style>
+  <defs>
+    <marker id="head-view" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="head-cue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#d97706"/>
+    </marker>
+    <marker id="head-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="480" rx="10" fill="#ffffff"/>
+
+  <!-- 時間データ -->
+  <rect x="12" y="12" width="736" height="176" rx="6" fill="#f6f8fa"/>
+  <text class="band" x="24" y="36">時間データ(タイムライン)</text>
+
+  <text x="24" y="83">ビュー</text>
+  <rect x="110" y="64" width="190" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="300" y="64" width="260" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="560" y="64" width="170" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="code" x="205" y="82" text-anchor="middle">at: "p1"</text>
+  <text class="code" x="400" y="82" text-anchor="middle">at: "p2", focus: pn1</text>
+  <text class="code" x="645" y="82" text-anchor="middle">at: "p2"</text>
+
+  <text x="24" y="132">キュー</text>
+  <rect x="140" y="116" width="110" height="24" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="320" y="116" width="130" height="24" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="572" y="116" width="120" height="24" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
+  <text class="code" x="195" y="132" text-anchor="middle">u1</text>
+  <text class="code" x="385" y="132" text-anchor="middle">u2</text>
+  <text class="code" x="632" y="132" text-anchor="middle">u3</text>
+  <text class="note" x="632" y="154" text-anchor="middle">targets なし</text>
+
+  <text x="24" y="167">時刻</text>
+  <line x1="110" y1="162" x2="740" y2="162" stroke="#57606a" stroke-width="1.5" marker-end="url(#head-axis)"/>
+  <line x1="110" y1="157" x2="110" y2="167" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="730" y1="157" x2="730" y2="167" stroke="#57606a" stroke-width="1.5"/>
+  <text class="note" x="110" y="181" text-anchor="middle">0</text>
+  <text class="note code" x="700" y="181" text-anchor="end">duration</text>
+
+  <!-- 空間データ -->
+  <rect x="12" y="200" width="736" height="268" rx="6" fill="#f6f8fa"/>
+  <text class="band" x="24" y="224">空間データ(面)</text>
+
+  <rect x="150" y="240" width="140" height="200" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="code" x="142" y="254" text-anchor="end">p1</text>
+  <rect x="232" y="262" width="30" height="70" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text class="code cue-label" x="247" y="350" text-anchor="middle">b1</text>
+
+  <rect x="420" y="240" width="140" height="200" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="code" x="412" y="254" text-anchor="end">p2</text>
+  <rect x="432" y="266" width="116" height="96" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="code note" x="542" y="355" text-anchor="end">pn1</text>
+  <rect x="446" y="290" width="26" height="60" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text class="code cue-label" x="459" y="378" text-anchor="middle">b1</text>
+
+  <!-- 参照の矢印(時間データから空間データへ) -->
+  <line x1="280" y1="92" x2="280" y2="238" stroke="#2563eb" stroke-width="1.75" marker-end="url(#head-view)"/>
+  <text class="code view-label" x="286" y="214">at</text>
+
+  <line x1="490" y1="92" x2="490" y2="264" stroke="#2563eb" stroke-width="1.75" marker-end="url(#head-view)"/>
+  <text class="code view-label" x="484" y="214" text-anchor="end">focus</text>
+  <line x1="540" y1="92" x2="540" y2="238" stroke="#2563eb" stroke-width="1.75" marker-end="url(#head-view)"/>
+  <text class="code view-label" x="546" y="214">at</text>
+
+  <path d="M710 92 V330 H562" fill="none" stroke="#2563eb" stroke-width="1.75" marker-end="url(#head-view)"/>
+  <text class="code view-label" x="716" y="214">at</text>
+
+  <line x1="195" y1="140" x2="245" y2="260" stroke="#d97706" stroke-width="1.75" marker-end="url(#head-cue)"/>
+  <text class="code cue-label" x="219" y="214" text-anchor="end">targets</text>
+  <line x1="385" y1="140" x2="457" y2="288" stroke="#d97706" stroke-width="1.75" marker-end="url(#head-cue)"/>
+  <text class="code cue-label" x="415" y="214" text-anchor="end">targets</text>
+
+  <!-- 凡例 -->
+  <line x1="600" y1="382" x2="630" y2="382" stroke="#2563eb" stroke-width="1.75" marker-end="url(#head-view)"/>
+  <text x="638" y="386">ビューが指す</text>
+  <line x1="600" y1="402" x2="630" y2="402" stroke="#d97706" stroke-width="1.75" marker-end="url(#head-cue)"/>
+  <text x="638" y="406">キューが指す</text>
+  <rect x="604" y="414" width="22" height="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="638" y="425">文字領域</text>
+  <rect x="604" y="434" width="22" height="12" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="638" y="445">区画</text>
+
+  <text class="note" x="150" y="458">空間データから時間データへの参照はない</text>
+</svg>

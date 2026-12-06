@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-labelledby="title desc">
+  <title id="title">連結面のページの並びと、境目をまたぐ文字領域とフォーカス</title>
+  <desc id="desc">direction が rtl の連結面 s3。先頭のページ p4 が右、p5 が左に並び、ページの境目は x = 0.5。文字領域 b1 とフォーカスの範囲は境目をまたぎ、連結面全体の座標で書く。右にビューの列があり、p4、p5、フォーカス付きの p4 の順にページを指す。最後のビューは同じ連結面の中で前のページへ戻る。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; font-size: 13px; fill: #1f2328; }
+    .band { font-size: 14px; font-weight: 600; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .note { font-size: 11px; fill: #57606a; }
+    .view-label { fill: #1d4ed8; }
+    .cue-label { fill: #b45309; }
+  </style>
+  <defs>
+    <marker id="head-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="410" rx="10" fill="#ffffff"/>
+  <rect x="12" y="12" width="736" height="386" rx="6" fill="#f6f8fa"/>
+  <text class="band" x="24" y="36">連結面 s3(direction: rtl)</text>
+
+  <!-- 連結面。p4 が右、p5 が左 -->
+  <rect x="48" y="70" width="360" height="260" fill="#ffffff" stroke="#1f2328" stroke-width="2.5"/>
+  <text class="note" x="228" y="56" text-anchor="middle">ページの境目 x = 0.5</text>
+  <text class="code" x="56" y="320">p5(spread[1])</text>
+  <text class="code" x="236" y="320">p4(spread[0])</text>
+
+  <rect x="174" y="83" width="108" height="91" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <text class="code view-label" x="174" y="190">focus</text>
+  <rect x="206" y="96" width="44" height="52" fill="none" stroke="#d97706" stroke-width="2"/>
+  <text class="code cue-label" x="256" y="140">b1</text>
+  <line x1="228" y1="62" x2="228" y2="338" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <text class="note code" x="48" y="350">x = 0</text>
+  <text class="note code" x="408" y="350" text-anchor="end">x = 1</text>
+  <line x1="404" y1="368" x2="52" y2="368" stroke="#57606a" stroke-width="1.5" marker-end="url(#head-axis)"/>
+  <text class="note" x="228" y="386" text-anchor="middle">読む順(先頭の p4 が右端)</text>
+
+  <!-- ビューの列 -->
+  <text class="band" x="440" y="74">ビュー</text>
+  <text class="note" x="490" y="74">連結面を指す部分の抜粋</text>
+  <text class="note code" x="452" y="94">start</text>
+  <text class="note" x="524" y="94">at・focus</text>
+
+  <rect x="440" y="100" width="296" height="28" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="code" x="452" y="119">15500</text>
+  <text class="code view-label" x="524" y="119">at: "p4"</text>
+
+  <rect x="440" y="134" width="296" height="28" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="code" x="452" y="153">18000</text>
+  <text class="code view-label" x="524" y="153">at: "p5"</text>
+
+  <rect x="440" y="168" width="296" height="46" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="code" x="452" y="187">21000</text>
+  <text class="code view-label" x="524" y="187">at: "p4", focus: { rect }</text>
+  <text class="note" x="728" y="205" text-anchor="end">前のページへ戻る</text>
+
+  <text class="note" x="440" y="242">at は連結面ではなくページを指す</text>
+  <text class="note" x="440" y="260">p4 と p5 のどちらも、いずれかのビューが指す</text>
+  <text class="note" x="440" y="278">focus は連結面全体の座標で、境目をまたいでよい</text>
+  <text class="note" x="440" y="296">境目をまたぐ場合、at は読む順で始まるページを指す</text>
+</svg>

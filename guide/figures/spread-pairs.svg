@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">見開き表示の組</title>
+  <desc id="desc">direction が rtl の文書の組を、右から左へ読む順に並べる。上の段は表紙 p1 だけを single にした文書で、組は p1、p2 と p3、p4 と p5。下の段は p4 の後に連結面 s5(p5 と p6)がある文書で、組は p1、p2 と p3、p4、s5、p7 と p8。p4 は直後の連結面が単独の組なので相手がなく、単独の組になる。組の中では先の面が右に来る。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; font-size: 13px; fill: #1f2328; }
+    .band { font-size: 14px; font-weight: 600; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .note { font-size: 11px; fill: #57606a; }
+    .group { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; }
+    .page { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="head-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="320" rx="10" fill="#ffffff"/>
+  <rect x="12" y="12" width="736" height="296" rx="6" fill="#f6f8fa"/>
+  <text class="band" x="24" y="36">見開き表示の組(direction: rtl)</text>
+  <line x1="736" y1="46" x2="240" y2="46" stroke="#57606a" stroke-width="1.5" marker-end="url(#head-axis)"/>
+  <text class="note" x="488" y="38" text-anchor="middle">読む順</text>
+
+  <!-- 上の段: 表紙だけ single -->
+  <text x="24" y="117">表紙だけ single</text>
+
+  <text class="note" x="708" y="70" text-anchor="middle">組1</text>
+  <rect class="group" x="680" y="76" width="56" height="74" rx="4"/>
+  <rect class="page" x="686" y="82" width="44" height="62"/>
+  <text class="code" x="708" y="117" text-anchor="middle">p1</text>
+  <text class="note code" x="708" y="166" text-anchor="middle">single</text>
+
+  <text class="note" x="608" y="70" text-anchor="middle">組2</text>
+  <rect class="group" x="556" y="76" width="104" height="74" rx="4"/>
+  <rect class="page" x="610" y="82" width="44" height="62"/>
+  <rect class="page" x="562" y="82" width="44" height="62"/>
+  <text class="code" x="632" y="117" text-anchor="middle">p2</text>
+  <text class="code" x="584" y="117" text-anchor="middle">p3</text>
+  <text class="note code" x="608" y="166" text-anchor="middle">auto</text>
+
+  <text class="note" x="484" y="70" text-anchor="middle">組3</text>
+  <rect class="group" x="432" y="76" width="104" height="74" rx="4"/>
+  <rect class="page" x="486" y="82" width="44" height="62"/>
+  <rect class="page" x="438" y="82" width="44" height="62"/>
+  <text class="code" x="508" y="117" text-anchor="middle">p4</text>
+  <text class="code" x="460" y="117" text-anchor="middle">p5</text>
+  <text class="note code" x="484" y="166" text-anchor="middle">auto</text>
+
+  <!-- 下の段: 連結面を含む -->
+  <text x="24" y="247">連結面を含む</text>
+
+  <text class="note" x="708" y="200" text-anchor="middle">組1</text>
+  <rect class="group" x="680" y="206" width="56" height="74" rx="4"/>
+  <rect class="page" x="686" y="212" width="44" height="62"/>
+  <text class="code" x="708" y="247" text-anchor="middle">p1</text>
+  <text class="note code" x="708" y="296" text-anchor="middle">single</text>
+
+  <text class="note" x="608" y="200" text-anchor="middle">組2</text>
+  <rect class="group" x="556" y="206" width="104" height="74" rx="4"/>
+  <rect class="page" x="610" y="212" width="44" height="62"/>
+  <rect class="page" x="562" y="212" width="44" height="62"/>
+  <text class="code" x="632" y="247" text-anchor="middle">p2</text>
+  <text class="code" x="584" y="247" text-anchor="middle">p3</text>
+  <text class="note code" x="608" y="296" text-anchor="middle">auto</text>
+
+  <text class="note" x="508" y="200" text-anchor="middle">組3</text>
+  <rect class="group" x="480" y="206" width="56" height="74" rx="4"/>
+  <rect class="page" x="486" y="212" width="44" height="62"/>
+  <text class="code" x="508" y="247" text-anchor="middle">p4</text>
+  <text class="note" x="508" y="296" text-anchor="middle">相手がないので単独</text>
+
+  <text class="note" x="410" y="200" text-anchor="middle">組4</text>
+  <rect class="group" x="360" y="206" width="100" height="74" rx="4"/>
+  <rect x="366" y="212" width="88" height="62" fill="#ffffff" stroke="#1f2328" stroke-width="2.5"/>
+  <line x1="410" y1="212" x2="410" y2="274" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text class="code" x="432" y="247" text-anchor="middle">p5</text>
+  <text class="code" x="388" y="247" text-anchor="middle">p6</text>
+  <text class="note" x="410" y="296" text-anchor="middle">連結面 s5</text>
+
+  <text class="note" x="288" y="200" text-anchor="middle">組5</text>
+  <rect class="group" x="236" y="206" width="104" height="74" rx="4"/>
+  <rect class="page" x="290" y="212" width="44" height="62"/>
+  <rect class="page" x="242" y="212" width="44" height="62"/>
+  <text class="code" x="312" y="247" text-anchor="middle">p7</text>
+  <text class="code" x="264" y="247" text-anchor="middle">p8</text>
+  <text class="note code" x="288" y="296" text-anchor="middle">auto</text>
+</svg>
