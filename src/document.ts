@@ -9,7 +9,7 @@
  * zod のスキーマ(`documentSchema`)は JSON Schema に書き出せる制約だけで作る。refine を使うときは、
  * 同じ意味を `.meta()` で JSON Schema に書く。2つの範囲を一致させるため
  */
-import { z } from "zod";
+import * as z from "zod";
 import { checkShape } from "./shape.ts";
 
 // ---- 型 ----

@@ -8,7 +8,7 @@
  * `fatal` = 読み込みを中止するもの、`partial` = 読み込みを中止しないもの。
  * 適合検査(validate*)は両方を報告し、読み出し(openContainer)は fatal だけで止まる
  */
-import { z } from "zod";
+import * as z from "zod";
 import {
   type CoemicDocument,
   checkDocument,
