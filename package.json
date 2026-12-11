@@ -1,6 +1,6 @@
 {
   "name": "@coemic/format",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Coemic Document / Coemic Container のリファレンス実装(型・zod による検証・コンテナの読み書き)",
   "keywords": [
     "coemic",
